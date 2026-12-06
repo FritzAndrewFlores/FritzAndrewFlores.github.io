@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fritz Andrew E. Flores — Computer Engineering CV</title>
+  <meta
+    name="description"
+    content="Curriculum Vitae of Fritz Andrew E. Flores — BS Computer Engineering student specializing in full-stack software, mobile apps, and embedded hardware systems."
+  />
+  <meta name="author" content="Fritz Andrew E. Flores" />
+  <meta name="theme-color" content="#111111" />
+
+  <!-- Open Graph / Social Sharing Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fritz Andrew E. Flores — Computer Engineering CV" />
+  <meta
+    property="og:description"
+    content="Full-stack software, cross-platform apps, and embedded hardware portfolio & printable A4 resume."
+  />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Fritz Andrew E. Flores — Computer Engineering CV" />
+  <meta
+    name="twitter:description"
+    content="Full-stack software, cross-platform apps, and embedded hardware portfolio & printable A4 resume."
+  />
+
+  <!-- Crisp inline SVG monogram favicon (no extra file or 404s) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Ubuntu,Arial,sans-serif' font-size='28' font-weight='700'%3EFF%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Ubuntu typography (falls back gracefully offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Recruiter-friendly top bar (automatically hidden when printing) -->
+  <header class="toolbar no-print" aria-label="Resume actions">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand">
+        <span class="toolbar-monogram" aria-hidden="true">FF</span>
+        <span id="toolbar-title" class="toolbar-title">Fritz Andrew E. Flores</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button
+          id="copy-email-btn"
+          type="button"
+          class="btn btn-ghost"
+          aria-label="Copy email address"
+          title="Copy email address to clipboard"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copy-email-label">Copy Email</span>
+        </button>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          class="btn btn-ghost"
+          aria-label="Toggle dark mode"
+          title="Switch between light and dark web view"
+        >
+          Dark Mode
+        </button>
+
+        <button
+          id="print-btn"
+          type="button"
+          class="btn btn-primary"
+          title="Download or print as a 2-page A4 PDF (Ctrl+P)"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>Download / Print PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Centered 2-Page A4 Document -->
+  <div class="page-wrapper">
+    <main id="resume-root" class="resume-pages" aria-label="Curriculum Vitae">
+      <noscript>
+        <p style="padding: 24px; text-align: center;">
+          Please enable JavaScript to view the Curriculum Vitae of Fritz Andrew E. Flores.
+        </p>
+      </noscript>
+    </main>
+
+    <footer class="web-footer no-print">
+      <p>
+        &copy; <span id="footer-year">2026</span> Fritz Andrew E. Flores &middot;
+        <a href="https://github.com/FritzAndrewFlores" target="_blank" rel="noopener noreferrer">GitHub</a>
+        &middot;
+        <a href="mailto:flores.fritzandrew@gmail.com">flores.fritzandrew@gmail.com</a>
+      </p>
+    </footer>
+  </div>
+
+  <span id="sr-status" class="sr-only" aria-live="polite"></span>
+
+  <script src="resume-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

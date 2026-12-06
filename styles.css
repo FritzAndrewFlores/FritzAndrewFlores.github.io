@@ -1,0 +1,779 @@
+/* ==========================================================================
+   Two-Column Minimalist 2-Page A4 CV / Resume — Production Screen & Print CSS
+   ========================================================================== */
+
+:root {
+  /* Web canvas & sheet colors (Light Mode) */
+  --bg-canvas: #eef0f3;
+  --bg-sheet: #ffffff;
+  --bg-toolbar: rgba(255, 255, 255, 0.92);
+  --border-toolbar: #e2e5ea;
+
+  /* Resume ink colors */
+  --text-primary: #0f1115;
+  --text-secondary: #22262c;
+  --text-muted: #666e7a;
+  --rule-color: #111111;
+  --rule-subtle: #d5d9e0;
+  --pill-border: #9ea5b0;
+  --photo-bg: #f3f4f6;
+  --photo-border: #d5d9e0;
+
+  /* Interactive toolbar controls */
+  --btn-primary-bg: #111111;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #2b303a;
+  --btn-ghost-bg: transparent;
+  --btn-ghost-text: #2c313a;
+  --btn-ghost-border: #d0d5dd;
+  --btn-ghost-hover: #f3f4f6;
+  --focus-ring: #2563eb;
+
+  /* Sheet shadow */
+  --sheet-shadow: 0 12px 32px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+
+  /* Calibrated 2-Page A4 Typography & Spacing (fits 297mm comfortably) */
+  --font-family: "Ubuntu", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fs-name: 28px;
+  --fs-headline: 14px;
+  --fs-section: 13.5px;
+  --fs-entry-title: 13px;
+  --fs-body: 11.4px;
+  --fs-project-body: 11.2px;
+  --fs-meta: 10.6px;
+  --fs-micro: 10.1px;
+  --lh-body: 1.42;
+
+  --pad-x: 12.5mm;
+  --pad-top: 10mm;
+  --pad-bottom: 10mm;
+  --col-gap: 9.5mm;
+  --section-gap: 17px;
+  --entry-gap: 12px;
+  --bullet-gap: 3.5px;
+}
+
+/* Web-only Dark Mode (never affects printed PDF) */
+body.dark {
+  --bg-canvas: #0d1117;
+  --bg-sheet: #161b22;
+  --bg-toolbar: rgba(22, 27, 34, 0.92);
+  --border-toolbar: #30363d;
+
+  --text-primary: #f0f6fc;
+  --text-secondary: #d0d7de;
+  --text-muted: #8b949e;
+  --rule-color: #8b949e;
+  --rule-subtle: #30363d;
+  --pill-border: #484f58;
+  --photo-bg: #21262d;
+  --photo-border: #30363d;
+
+  --btn-primary-bg: #f0f6fc;
+  --btn-primary-text: #0d1117;
+  --btn-primary-hover: #d0d7de;
+  --btn-ghost-text: #c9d1d9;
+  --btn-ghost-border: #30363d;
+  --btn-ghost-hover: #21262d;
+
+  --sheet-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* Base Reset & Accessibility */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: var(--lh-body);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Web Toolbar (hidden on print)
+   ========================================================================== */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-toolbar);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-toolbar);
+}
+
+.toolbar-inner {
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.toolbar-monogram {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6.5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  line-height: 1.2;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid transparent;
+}
+
+.btn-primary:hover {
+  background: var(--btn-primary-hover);
+}
+
+.btn-ghost {
+  background: var(--btn-ghost-bg);
+  color: var(--btn-ghost-text);
+  border: 1px solid var(--btn-ghost-border);
+}
+
+.btn-ghost:hover {
+  background: var(--btn-ghost-hover);
+}
+
+/* ==========================================================================
+   2-Page A4 Sheets Container (Screen Preview)
+   ========================================================================== */
+
+.page-wrapper {
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.resume-pages {
+  width: 100%;
+  max-width: 210mm;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.resume-page {
+  width: 100%;
+  min-height: 297mm;
+  background: var(--bg-sheet);
+  box-shadow: var(--sheet-shadow);
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.web-footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 210mm;
+}
+
+.web-footer a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.web-footer a:hover {
+  border-bottom-color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Page 1 Header (with Framed Transparent Portrait) & Full-Width Contact Bar
+   ========================================================================== */
+
+.resume-header {
+  padding: var(--pad-top) var(--pad-x) 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-photo-wrap {
+  flex-shrink: 0;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--photo-bg);
+  border: 1.5px solid var(--photo-border);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.header-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.resume-name {
+  margin: 0;
+  font-size: var(--fs-name);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.resume-headline {
+  margin: 2.5px 0 0;
+  font-size: var(--fs-headline);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.resume-summary {
+  margin: 6px 0 0;
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.44;
+}
+
+/* Full-bleed horizontal bordered strip matching reference */
+.contact-strip {
+  border-top: 1.25px solid var(--rule-color);
+  border-bottom: 1.25px solid var(--rule-color);
+  padding: 8px var(--pad-x);
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: var(--fs-meta);
+  color: var(--text-secondary);
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.contact-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-icon svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.contact-item a,
+.project-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.contact-item a:hover,
+.project-link:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Page 2 Continuation Header
+   ========================================================================== */
+
+.page-continuation-header {
+  padding: 8.5mm var(--pad-x) 7.5px;
+  border-bottom: 1.25px solid var(--rule-color);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.continuation-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.continuation-meta {
+  font-size: var(--fs-meta);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Two-Column Body Layout
+   ========================================================================== */
+
+.resume-body {
+  display: grid;
+  grid-template-columns: 1.03fr 0.97fr;
+  gap: 0 var(--col-gap);
+  padding: 15px var(--pad-x) var(--pad-bottom);
+  align-items: start;
+}
+
+.resume-body--projects {
+  grid-template-columns: 1fr 1fr;
+}
+
+.resume-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.section-title {
+  margin: 0 0 9px;
+  font-size: var(--fs-section);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* ==========================================================================
+   Work Experience & Education Entries
+   ========================================================================== */
+
+.entry {
+  margin-bottom: var(--entry-gap);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.entry-role {
+  margin: 0;
+  font-size: var(--fs-entry-title);
+  font-weight: 700;
+  line-height: 1.26;
+  color: var(--text-primary);
+}
+
+.entry-org {
+  margin: 1px 0 0;
+  font-size: var(--fs-entry-title);
+  font-weight: 400;
+  line-height: 1.26;
+  color: var(--text-secondary);
+}
+
+.entry-date {
+  margin: 2px 0 0;
+  font-size: var(--fs-meta);
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.entry-micro-label {
+  margin: 3.5px 0 2px;
+  font-size: var(--fs-micro);
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.entry-details {
+  margin: 3.5px 0 0;
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.42;
+}
+
+/* Dash-style bullet list matching reference */
+.dash-list {
+  list-style: none;
+  margin: 3px 0 0;
+  padding: 0;
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+}
+
+.dash-list li {
+  position: relative;
+  padding-left: 11px;
+  margin-bottom: var(--bullet-gap);
+  line-height: var(--lh-body);
+}
+
+.dash-list li:last-child {
+  margin-bottom: 0;
+}
+
+.dash-list li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Categorized Skills (2-column grids per category)
+   ========================================================================== */
+
+.skill-group {
+  margin-bottom: 11px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.skill-group:last-child {
+  margin-bottom: 0;
+}
+
+.skill-group-title {
+  margin: 0 0 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-bottom: 2.5px;
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.skills-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5.5px 12px;
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   Interests (Outlined Rounded Pills)
+   ========================================================================== */
+
+.interests-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6.5px;
+}
+
+.interest-pill {
+  display: inline-block;
+  padding: 4px 9px;
+  font-size: var(--fs-meta);
+  color: var(--text-secondary);
+  border: 1px solid var(--pill-border);
+  border-radius: 5px;
+  line-height: 1.25;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* ==========================================================================
+   Page 2: Personal Projects & School Projects
+   ========================================================================== */
+
+.project-entry {
+  margin-bottom: 14px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.project-entry:last-child {
+  margin-bottom: 0;
+}
+
+.project-title {
+  margin: 0;
+  font-size: var(--fs-entry-title);
+  font-weight: 700;
+  line-height: 1.26;
+  color: var(--text-primary);
+}
+
+.project-meta-row {
+  margin: 2px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: var(--fs-meta);
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.project-live-link {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--pill-border);
+}
+
+.project-live-link:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+}
+
+.project-tech {
+  margin: 2.5px 0 3.5px;
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  line-height: 1.34;
+}
+
+.project-tech strong {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.project-entry .dash-list {
+  margin-top: 3.5px;
+  font-size: var(--fs-project-body);
+}
+
+/* ==========================================================================
+   Responsive Mobile View (screen only)
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .page-wrapper {
+    padding: 12px 10px 32px;
+  }
+
+  .resume-pages {
+    gap: 16px;
+  }
+
+  .resume-page {
+    min-height: auto;
+  }
+
+  .resume-header {
+    padding: 20px 16px 14px;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .header-photo-wrap {
+    width: 80px;
+    height: 80px;
+  }
+
+  .contact-strip {
+    padding: 10px 16px;
+  }
+
+  .contact-list {
+    justify-content: flex-start;
+    gap: 8px 18px;
+  }
+
+  .page-continuation-header {
+    padding: 14px 16px 8px;
+  }
+
+  .resume-body,
+  .resume-body--projects {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 16px 16px 22px;
+  }
+}
+
+/* ==========================================================================
+   2-Page A4 Print Styles (@media print)
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  /* Always print crisp black ink on pure white paper */
+  :root,
+  body,
+  body.dark {
+    --bg-canvas: #ffffff;
+    --bg-sheet: #ffffff;
+    --text-primary: #0f1115;
+    --text-secondary: #22262c;
+    --text-muted: #666e7a;
+    --rule-color: #111111;
+    --rule-subtle: #d5d9e0;
+    --pill-border: #9ea5b0;
+    --photo-bg: #f3f4f6;
+    --photo-border: #d5d9e0;
+  }
+
+  html,
+  body {
+    width: 210mm;
+    background: #ffffff !important;
+    color: #0f1115 !important;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page-wrapper {
+    padding: 0;
+    margin: 0;
+    display: block;
+  }
+
+  .resume-pages {
+    max-width: none;
+    gap: 0;
+    display: block;
+  }
+
+  .resume-page {
+    width: 210mm;
+    min-height: 296mm;
+    box-shadow: none;
+    border-radius: 0;
+    background: #ffffff !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .resume-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  /* Preserve two-column layout in print regardless of viewport width */
+  .resume-body {
+    grid-template-columns: 1.03fr 0.97fr !important;
+  }
+
+  .resume-body--projects {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .project-live-link {
+    border-bottom: 1px solid #9ea5b0 !important;
+  }
+}
