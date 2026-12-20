@@ -93,13 +93,13 @@ window.RESUME_DATA = {
         "PHP & Laravel",
         "React & React Native",
         "Flutter & Dart",
-        "Tailwind CSS & Vite",
+        "Tailwind, Vite & Vitest",
         "SQL & SQLite",
         "Microsoft SQL Server",
         "Firebase & PWA",
-        "TensorFlow",
+        "TensorFlow, ONNX & WebGPU",
         "Agentic Workflows",
-        "AI Automation & Prompting",
+        "Gemini API & Local LLMs",
         "Image & AI Annotation"
       ]
     },
@@ -156,17 +156,17 @@ window.RESUME_DATA = {
       ]
     },
     {
-      name: "Allowance Maxxing: Personal Expense Tracker",
+      name: "Allowance Maxxing: AI-Powered Personal Finance PWA",
       meta: "Web App (PWA)",
-      tech: "React, TypeScript, Tailwind CSS, Firebase",
+      tech: "React 19, TypeScript, Tailwind CSS, Vite, Firebase, ONNX Runtime Web, Transformers.js (WebGPU/WASM), Gemini API, Recharts, Vitest",
       link: {
         label: "allowancemaxxing.web.app",
         url: "https://allowancemaxxing.web.app"
       },
       highlights: [
-        "Built an installable budgeting app for tracking daily allowance, bills, and savings goals with separate Cash and E-Wallet balances, Safe-to-Spend limits, and a built-in calculator.",
-        "Added offline-first logging with auto-sync, undo deletes, full JSON backup/restore, and 6 light/dark themes for reliable everyday use.",
-        "Created interactive monthly charts visualizing income vs. expenses, top categories, and projected end-of-month balances."
+        "Built an offline-first PWA for Cash & E-Wallet tracking, recurring/flexible bills, lent-money receivables, silent balance reconciliation, and Recharts cashflow analytics with 15 themes, JSON/CSV backups, cloud sync, and 45 Vitest unit tests.",
+        "Engineered a hybrid AI Financial Copilot powered by Gemini 2.5 (SSE streaming with 1-tap confirmation cards to add, edit, delete, and audit data) with automatic fallback to local on-device Qwen 2.5 (WebGPU/WASM) for 100% offline privacy.",
+        "Implemented in-browser ML featuring a custom-trained ONNX Philippine peso bill/coin camera scanner and a hybrid English/Taglish voice-to-text logger backed by offline Whisper Tiny."
       ]
     },
     {
