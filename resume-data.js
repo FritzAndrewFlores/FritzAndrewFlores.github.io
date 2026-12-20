@@ -83,7 +83,7 @@ window.RESUME_DATA = {
     {
       category: "Programming & Software",
       items: [
-        "Kotlin & Jetpack Compose",
+        "Kotlin & Compose",
         "Java",
         "C++",
         "C# (.NET 8 WinForms)",
@@ -113,8 +113,8 @@ window.RESUME_DATA = {
         "Proteus Professional",
         "Multisim",
         "AutoCAD (2D & 3D)",
-        "Edge AI / Computer Vision",
-        "PC Building & Maintenance",
+        "Edge AI & Vision",
+        "PC Build & Maintenance",
         "Overclocking"
       ]
     },
@@ -122,10 +122,10 @@ window.RESUME_DATA = {
       category: "Human Skills",
       items: [
         "Problem Solving",
-        "Cross-Functional Teamwork",
-        "Adaptability Under Pressure",
+        "Team Collaboration",
+        "Adaptability",
         "Attention to Detail",
-        "Technical Communication",
+        "Clear Communication",
         "Time Management"
       ]
     }
