@@ -97,7 +97,7 @@ window.RESUME_DATA = {
         "SQL & SQLite",
         "Microsoft SQL Server",
         "Firebase & PWA",
-        "TensorFlow, ONNX & WebGPU",
+        "TensorFlow & ONNX",
         "Agentic Workflows",
         "Gemini API & Local LLMs",
         "Image & AI Annotation"
